@@ -1,4 +1,7 @@
-export function cvSkillGroups(items: { id: string; kind: string; data: Record<string, unknown> }[], overrides: Record<string, string> = {}) {
+export function cvSkillGroups(
+  items: { id: string; kind: string; data: Record<string, unknown> }[],
+  overrides: Record<string, string> = {}
+) {
   const groups = new Map<string, string[]>()
   for (const item of items) {
     if (item.kind !== 'skills') continue

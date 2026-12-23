@@ -1,8 +1,13 @@
-export const toDateInput = (value: string) => /^\d{4}-\d{2}$/.test(value) ? `${value}-01` : value
+export const toDateInput = (value: string) => (/^\d{4}-\d{2}$/.test(value) ? `${value}-01` : value)
 
 export function displayDate(value: string) {
   if (!/^\d{4}-\d{2}(-\d{2})?$/.test(value)) return value
-  return new Intl.DateTimeFormat('en', { year: 'numeric', month: 'short', ...(value.length === 10 ? { day: 'numeric' } : {}), timeZone: 'UTC' }).format(new Date(`${toDateInput(value)}T00:00:00Z`))
+  return new Intl.DateTimeFormat('en', {
+    year: 'numeric',
+    month: 'short',
+    ...(value.length === 10 ? { day: 'numeric' } : {}),
+    timeZone: 'UTC'
+  }).format(new Date(`${toDateInput(value)}T00:00:00Z`))
 }
 
 export function displayMonthYear(value: string) {

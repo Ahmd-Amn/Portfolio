@@ -10,8 +10,10 @@ test('CV skills group by saved category in selection order and use CV wording', 
     { id: '4', kind: 'projects', data: { title: 'Website' } },
     { id: '5', kind: 'skills', data: { name: 'Git', category: '  ' } }
   ]
-  assert.deepEqual(cvSkillGroups(items, { '2': 'FastAPI' }), [
-    'Languages: Python, Java', 'Backend and databases: FastAPI', 'Other: Git'
+  assert.deepEqual(cvSkillGroups(items, { 2: 'FastAPI' }), [
+    'Languages: Python, Java',
+    'Backend and databases: FastAPI',
+    'Other: Git'
   ])
   assert.deepEqual(cvSkillGroups([]), [])
 })
